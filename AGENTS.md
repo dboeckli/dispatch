@@ -41,6 +41,9 @@ Host (Windows/CI) gilt das nicht.
 
 ## Deployment (Helm / Kubernetes)
 
+- CI pinnt Helm `v4.3.2` via `azure/setup-helm@v5.1.0` vor dem ersten Helm-Aufruf (Runner-Default
+  ist Helm 3). Die Sandbox liefert Helm 4 als `helm`; `-Dhelm.executable=helm4` ist nicht mehr nötig.
+
 ```powershell
 mvn clean install -DskipTests          # erzeugt target/helm/repo/dispatch-chart-<version>.tgz
 # IntelliJ-Runner: deploy-k8s / test-k8s / uninstall-k8s (Namespace dispatch)
