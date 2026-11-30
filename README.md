@@ -191,6 +191,12 @@ You can use the actuator rest call to verify via port 30082
 The sandbox is provisioned by the opencode-sandbox-kit and runs as a Docker container. It mounts this
 repo, starts the agent (opencode/Claude Code/Mammouth), and connects the IntelliJ MCP server.
 
+Allow the kit sources (GitHub / Codeberg, without cloning):
+
+```powershell
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
+```
+
 Start a new sandbox:
 
 ```powershell
