@@ -1,5 +1,13 @@
 # Introduction to Kafka with Spring Boot
 
+[![Maven Build](https://github.com/dboeckli/dispatch/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/dispatch/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_dispatch&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_dispatch)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_dispatch&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_dispatch)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_dispatch&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_dispatch)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_dispatch&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_dispatch)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_dispatch&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_dispatch)
+
 This repository contains the code to support the [Introduction to Kafka with Spring Boot](https://www.udemy.com/course/introduction-to-kafka-with-spring-boot/?referralCode=15118530CA63AD1AF16D) online course.
 
 The application code is for a message driven service which utilises Kafka and Spring Boot 4.
@@ -183,10 +191,10 @@ You can use the actuator rest call to verify via port 30082
 The sandbox is provisioned by the opencode-sandbox-kit and runs as a Docker container. It mounts this
 repo, starts the agent (opencode/Claude Code/Mammouth), and connects the IntelliJ MCP server.
 
-Allow the kit source (GitHub without cloning):
+Allow the kit sources (GitHub / Codeberg, without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -199,3 +207,7 @@ sbx run docker.io/domboeckli/sbx-opencode:latest `
     "C:\development\maven-repo:ro"
 ```
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
