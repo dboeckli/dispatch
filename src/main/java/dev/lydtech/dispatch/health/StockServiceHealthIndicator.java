@@ -6,14 +6,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.health.contributor.Health;
 import org.springframework.boot.health.contributor.HealthIndicator;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Component
 @Slf4j
 @RequiredArgsConstructor
 public class StockServiceHealthIndicator implements HealthIndicator {
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
 
     @Value("${dispatch.stockServiceEndpoint}")
     private String stockServiceEndpoint;
@@ -23,7 +23,7 @@ public class StockServiceHealthIndicator implements HealthIndicator {
     @Override
     public Health health() {
         try {
-            String response = restTemplate.getForObject(stockServiceEndpoint, String.class);
+            String response = restClient.get().uri(stockServiceEndpoint).retrieve().body(String.class);
 
             if (response != null && response.equals("true")) {
                 if (wasDownLastCheck) {
