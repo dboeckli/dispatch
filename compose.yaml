@@ -2,11 +2,8 @@ services:
   kafka:
     image: apache/kafka:4.4.0
     hostname: kafka
-    container_name: kafka
     ports:
-      - "9092:9092"
-      - "29092:29092"
-      - "9093:9093"
+      - "${KAFKA_HOST_PORT:-29092}:29092"
     expose:
       - 9092
     environment:
@@ -20,7 +17,7 @@ services:
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       # first is for internal communication, second for external communication which is exposing the port 29092 (see above in KAFKA_LISTENERS)
       #KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9092
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://${KAFKA_ADVERTISED_HOST:-localhost}:${KAFKA_HOST_PORT:-29092}
       #KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_LOG_DIRS: /var/lib/kafka/data  # Where Kafka stores its logs.
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"  # Kafka will automatically create topics if needed.
@@ -39,27 +36,25 @@ services:
       #- kafka_data:/var/lib/kafka/data  # Store Kafka logs on your local machine.
     healthcheck:
       test: [ "CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1" ]
-      interval: 10s
+      interval: 2s
       timeout: 5s
-      retries: 10
-      start_period: 30s
+      retries: 30
+      start_period: 5s
   
   wiremock:
     image: wiremock/wiremock:3.13.3
-    container_name: wiremock
     ports:
-      - "8888:8080"
+      - "${WIREMOCK_HOST_PORT:-8888}:8080"
     expose:
-      - 8888
+      - 8080
     command: --global-response-templating --disable-gzip --verbose
     volumes:
       - ./wiremock/mappings:/home/wiremock/mappings
 
   tracking-service:
-    container_name: tracking-service
     image: domboeckli/tracking:0.0.2-snapshot
     ports:
-      - "8081:8081"
+      - "${TRACKING_SERVICE_HOST_PORT:-8081}:8081"
     expose:
       - 8081
     environment:
@@ -73,7 +68,6 @@ services:
 
   busybox:
     image: busybox:1.38.0
-    container_name: busybox
     depends_on:
       wiremock:
         condition: service_started
@@ -88,9 +82,10 @@ services:
             wget -qO- http://wiremock:8080/actuator/health/readiness | grep -q '\"status\":\"UP\"' &&
             wget -qO- http://tracking-service:8081/actuator/health/readiness | grep -q '\"status\":\"UP\"'
           " ]
-      interval: 10s
+      interval: 2s
       timeout: 5s
-      retries: 10
+      retries: 30
+      start_period: 5s
     command: >
       /bin/sh -c '
       while true; do
