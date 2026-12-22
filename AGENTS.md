@@ -14,8 +14,8 @@ auf und publiziert Dispatch-Events. Die Messaging-DTOs/Events kommen aus
 ## Build & test commands
 
 - Full build: `./mvnw clean install` — format checks (`validate`), unit tests, Helm lint/template/package.
-- Schneller Build ohne App-Start/Docker/Helm-Push:
-  `./mvnw clean install -Dskip.start.stop.springboot=true -Dskip.docker.build=true -Dskip.docker.publish=true`.
+- Schneller Build ohne Docker/Helm-Push:
+  `./mvnw clean install -Dskip.docker.build=true -Dskip.docker.publish=true`.
 - Unit tests: `./mvnw test`. ITs: `./mvnw verify` (Failsafe). Einzelner Test: `./mvnw test -Dtest=DispatchServiceTest`.
 - Format check only: `./mvnw validate` (spring-javaformat + spotless).
 
