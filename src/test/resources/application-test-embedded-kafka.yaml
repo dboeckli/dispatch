@@ -2,6 +2,10 @@
 spring:
   application:
     name: "dispatch"
+  http:
+    clients:
+      imperative:
+        factory: jdk
   kafka:
     bootstrap-servers: "${spring.embedded.kafka.brokers}"
     admin:
@@ -13,13 +17,6 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
         allow.auto.create.topics: true
-  docker:
-    compose:
-      enabled: false
-      stop:
-        command: "down"
-      skip:
-        in-tests: true
 management:
   health:
     readinessstate:

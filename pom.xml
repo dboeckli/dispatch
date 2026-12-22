@@ -44,7 +44,6 @@
     <github.acions.build>false</github.acions.build>
     <skip.docker.build>false</skip.docker.build>
     <skip.docker.publish>true</skip.docker.publish>
-    <skip.start.stop.springboot>false</skip.start.stop.springboot>
 
     <docker.image.tag>development</docker.image.tag>
     <!-- for feature branches -->
@@ -171,6 +170,16 @@
       <groupId>org.wiremock.integrations</groupId>
       <artifactId>wiremock-spring-boot</artifactId>
       <version>${wiremock.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -534,27 +543,6 @@
         </executions>
       </plugin>
 
-      <!-- we need a port to be able to start the local profile -->
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>build-helper-maven-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>reserve-tomcat-port</id>
-            <goals>
-              <goal>reserve-network-port</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <portNames>
-                <portName>tomcat.http.port</portName>
-                <portName>jmx.server.port</portName>
-              </portNames>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -596,39 +584,6 @@
             <goals>
               <goal>build-info</goal>
             </goals>
-          </execution>
-
-          <execution>
-            <id>start-springboot-app</id>
-            <goals>
-              <goal>start</goal>
-            </goals>
-            <configuration>
-              <skip>${skip.start.stop.springboot}</skip>
-              <wait>2000</wait>
-              <!-- 1000 milliseconds is default -->
-              <maxAttempts>120</maxAttempts>
-              <!-- 30 attempts is default, combined with wait it results to 30 sec. We wait 60 seconds. -->
-              <profiles>docker</profiles>
-              <arguments>
-                <argument>-Xmx1024m</argument>
-                <argument>--server.port=${tomcat.http.port}</argument>
-                <argument>--spring.cloud.kubernetes.enabled=false</argument>
-                <argument>--spring.profiles.active=local</argument>
-              </arguments>
-              <jmxPort>${jmx.server.port}</jmxPort>
-            </configuration>
-          </execution>
-
-          <execution>
-            <id>stop-springboot-app</id>
-            <goals>
-              <goal>stop</goal>
-            </goals>
-            <configuration>
-              <skip>${skip.start.stop.springboot}</skip>
-              <jmxPort>${jmx.server.port}</jmxPort>
-            </configuration>
           </execution>
 
           <execution>

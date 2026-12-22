@@ -27,7 +27,7 @@ spring:
       stop:
         command: "down"
       skip:
-        in-tests: false
+        in-tests: true
 management:
   health:
     readinessstate:

@@ -75,9 +75,9 @@ class KafkaHealthIndicatorTest {
         assertThat(health.getDetails()).containsEntry("kafkaBootstrapServers", BOOTSTRAP_SERVERS)
             .containsEntry("clusterId", "cluster-id")
             .containsEntry("kafkaResponse", "Topic: health-check, Partition: 0, Offset: 42");
-        assertThat(health.getDetails().get("topics")).isEqualTo(List.of("health-check"));
-        assertThat(health.getDetails().get("consumerGroups")).isEqualTo(List.of("dispatch-group"));
-        assertThat(health.getDetails().get("nodes")).isEqualTo(List.of("localhost:9092"));
+        assertThat(health.getDetails()).containsEntry("topics", List.of("health-check"))
+            .containsEntry("consumerGroups", List.of("dispatch-group"))
+            .containsEntry("nodes", List.of("localhost:9092"));
     }
 
     @Test
