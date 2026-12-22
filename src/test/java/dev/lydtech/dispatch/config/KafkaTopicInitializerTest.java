@@ -71,7 +71,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void createsTopicsAndLogsTopicDetails() throws Exception {
+    void createsTopicsAndLogsTopicDetails() {
         stubCreateTopics(KafkaFuture.completedFuture(null));
         stubTopicDetails();
 
@@ -102,7 +102,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void propagatesFailureWhenAdminClientCannotBeClosed() throws Exception {
+    void propagatesFailureWhenAdminClientCannotBeClosed() {
         stubCreateTopics(KafkaFuture.completedFuture(null));
         stubTopicDetails();
         doThrow(new RuntimeException("close failed")).when(adminClient).close();
@@ -122,7 +122,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void reinterruptsWhenCheckingTopicsIsInterrupted() throws Exception {
+    void reinterruptsWhenCheckingTopicsIsInterrupted() {
         stubCreateTopics(KafkaFuture.completedFuture(null));
         stubTopicConfigs();
 
@@ -139,7 +139,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void reportsTopicsUnavailableWhenInterrupted() throws Exception {
+    void reportsTopicsUnavailableWhenInterrupted() {
         when(adminClient.describeTopics(anyCollection())).thenAnswer(invocation -> {
             throw new InterruptedException("interrupted");
         });
@@ -151,7 +151,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void waitsUntilTopicsAreAvailable() throws Exception {
+    void waitsUntilTopicsAreAvailable() {
         stubCreateTopics(KafkaFuture.completedFuture(null));
 
         DescribeTopicsResult incompleteResult = mock(DescribeTopicsResult.class);
@@ -169,7 +169,7 @@ class KafkaTopicInitializerTest {
     }
 
     @Test
-    void logsErrorWhenDescribingTopicsFails() throws Exception {
+    void logsErrorWhenDescribingTopicsFails() {
         stubCreateTopics(KafkaFuture.completedFuture(null));
 
         DescribeTopicsResult describeTopicsResult = mock(DescribeTopicsResult.class);

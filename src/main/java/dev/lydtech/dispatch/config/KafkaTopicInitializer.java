@@ -76,7 +76,7 @@ public class KafkaTopicInitializer implements ApplicationListener<ContextRefresh
             Map<String, TopicDescription> descriptions = resultCheck.allTopicNames().get(5, TimeUnit.SECONDS);
             return descriptions.size() == topicNames.size();
         }
-        catch (InterruptedException e) {
+        catch (InterruptedException _) {
             Thread.currentThread().interrupt();
             return false;
         }
